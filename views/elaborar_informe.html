@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elaborar Informe Practicas</title>
+    <link rel="stylesheet" href="/css/elaborar_informe.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="practicante.html">Inicio</a>
+            <div class="notificaciones">
+                <button id="btnNotificaciones">
+                    Notificaciones
+                    <span class="badge" id="badgeNotificaciones">3</span>
+                </button>
+                <div class="notificaciones-lista" id="listaNotificaciones">
+                    <div class="notificacion">
+                        <div class="notificacion-titulo">Informe aprobado</div>
+                        <div class="notificacion-contenido">Su informe fue aprobado con éxito.</div>
+                    </div>
+                    <div class="notificacion" onclick="mostrarModal('modalRechazo')">
+                        <div class="notificacion-titulo rojo">Su informe fue rechazado</div>
+                        <div class="notificacion-contenido">Ver observaciones.</div>
+                    </div>
+                    <div class="notificacion">
+                        <div class="notificacion-titulo rojo">Su periodo de prácticas está por vencer</div>
+                        <div class="notificacion-contenido">Por favor, comuníquese con RRHH.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+    </nav>
+
+    <section id="inicio">
+        <h2>Subir Nuevo Informe de Subvención</h2>
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button id="btnElaborar">Elaborar Informe</button>
+        </div>
+        <div id="formularioInforme">
+            <form id="informeForm">
+                <div>
+                    <label>Para: <input type="text" name="para" required></label>
+                </div>
+                <div>
+                    <label>De: <input type="text" name="de" required></label>
+                </div>
+                <div>
+                    <label>CC: <input type="text" name="cc" required></label>
+                </div>
+                <div>
+                    <label>Fecha: <input type="date" name="fecha" required></label>
+                </div>
+                <div>
+                    <label>Asunto: <input type="text" name="asunto" required></label>
+                </div>
+                <div>
+                    <label>Área de trabajo: <input type="text" name="area" required></label>
+                </div>
+                <div>
+                    <label>Periodo de prácticas: <input type="text" name="periodo" required></label>
+                </div>
+                <div>
+                    <label>Actividades: <textarea name="actividades" required></textarea></label>
+                </div>
+                <button type="submit">Guardar y Enviar</button>
+            </form>
+        </div>
+        <p id="exito" style="display:none;"></p>
+
+        <!-- Modal -->
+        <div id="modalRechazo">
+            <div>
+                <h3>Observaciones del informe</h3>
+                <p>Corregir la fecha.</p>
+                <button onclick="cerrarModal('modalRechazo')">Cerrar</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="/js/elaborar_informe.js"></script>
+</body>
+</html>

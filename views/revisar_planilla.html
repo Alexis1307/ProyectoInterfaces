@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisión de Planillas</title>
+    <link rel="stylesheet" href="/css/revisar_planilla.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="navbar-links navbar-left">
+        <a href="/views/jefeRrhh.html">Inicio</a>
+        <div class="notificaciones">
+            <button id="btnNotificaciones">
+                Notificaciones
+                <span class="badge" id="badgeNotificaciones">1</span>
+            </button>
+            <div class="notificaciones-lista" id="listaNotificaciones">
+                <div class="notificacion" onclick="irRevision()">
+                    <div class="notificacion-titulo">Nueva planilla recibida</div>
+                    <div class="notificacion-contenido">Planilla de pago enviada por contabilidad.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button onclick="cerrarSesion()">Cerrar sesión</button>
+</nav>
+
+<!-- Contenedor principal -->
+<section id="inicio">
+    <h1>Bienvenido, Departamento de RRHH</h1>
+    <h2>Planillas en revisión</h2>
+
+    <!-- Tabla de revisión -->
+    <div id="tabla_revision">
+        <table>
+            <thead>
+                <tr>
+                    <th>Archivo</th>
+                    <th>Fecha</th>
+                    <th>Área</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr onclick="verDocumento('Planilla.pdf')" class="fila-planilla">
+                    <td>PlanillaAgosto.pdf</td>
+                    <td>2025-08-28</td>
+                    <td>Sistema</td>
+                    <td id="estado-planilla-1">Esperando revisión</td>
+                    <td>
+                        <button id="btn-aprobar-1" onclick="event.stopPropagation(); aprobarPlanilla('Planilla.pdf','estado-planilla-1')" class="btn-aprobar">Aprobar</button>
+                        <button id="btn-rechazar-1" onclick="event.stopPropagation(); rechazarPlanilla('estado-planilla-1')" class="btn-rechazar">Rechazar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal Observaciones -->
+    <div id="modalObservacion" class="modal">
+        <div class="modal-contenido modal-observacion">
+            <h3>Agregar observación</h3>
+            <textarea id="observacionTexto" placeholder="Escribe tus observaciones..." required></textarea>
+            <div id="notificacionEnvio">Observaciones enviadas correctamente.</div>
+            <div class="modal-botones">
+                <button onclick="enviarObservacion()" class="btn-enviar">Enviar observaciones</button>
+                <button onclick="cerrarModal('modalObservacion')" class="btn-cerrar">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Documento -->
+    <div id="modalDocumento" class="modal">
+        <div class="modal-contenido modal-documento">
+            <h3>Visualización de la planilla</h3>
+            <div id="visorDocumento"></div>
+            <div id="notificacionRRHH">Planilla enviada</div>
+            <div id="botonesModalDocumento"></div>
+        </div>
+    </div>
+
+    <!-- Modal Firma RRHH -->
+    <div id="modalFirmaRRHH" class="modal">
+        <div class="modal-contenido modal-firma">
+            <h3>Validar Firma Digital</h3>
+            <input type="text" id="firmaUsuarioRRHH" placeholder="Usuario" required>
+            <input type="password" id="firmaContraRRHH" placeholder="Contraseña" required>
+            <div id="firmaErrorRRHH">Credenciales incorrectas</div>
+            <div class="modal-botones">
+                <button onclick="validarFirmaRRHH()" class="btn-validar">Validar y Firmar</button>
+                <button onclick="cerrarModal('modalFirmaRRHH')" class="btn-cerrar">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+<script src="/js/revisar_planilla.js"></script>
+</body>
+</html>

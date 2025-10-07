@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practicante</title>
+    <!-- Iconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- CSS corporativo -->
+    <link rel="stylesheet" href="../css/practicante.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a class="navbar-brand" href="#inicio">Inicio</a>
+            <a class="nav-link" href="../views/elaborar_informe.html">Elaborar informe</a>
+
+            <!-- Notificaciones -->
+            <div class="notificaciones">
+                <button id="btnNotificaciones">
+                    <i class="bi bi-bell"></i> Notificaciones
+                    <span class="badge" id="badgeNotificaciones">3</span>
+                </button>
+                <div class="notificaciones-lista" id="listaNotificaciones">
+                    <div class="notificacion bg-success">
+                        <div class="notificacion-titulo">Informe aprobado</div>
+                        <div class="notificacion-contenido">Su informe fue aprobado con éxito.</div>
+                    </div>
+                    <div class="notificacion bg-danger" onclick="mostrarModal('modalRechazo')">
+                        <div class="notificacion-titulo">Su informe fue rechazado</div>
+                        <div class="notificacion-contenido">Ver observaciones.</div>
+                    </div>
+                    <div class="notificacion bg-primary">
+                        <div class="notificacion-titulo">Periodo de prácticas próximo a vencer</div>
+                        <div class="notificacion-contenido">Por favor, comuníquese con RRHH.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button onclick="cerrarSesion()">Cerrar sesión</button>
+    </nav>
+
+    <!-- Sección principal -->
+    <section id="inicio">
+    
+
+    <div class="contenedor-tabla">
+        <h1>Bienvenido, Practicante</h1>
+        <h2>Informes enviados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre del informe</th>
+                    <th>Fecha de envío</th>
+                    <th>Área</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr onclick="verDocumento('InformeFirmado.pdf')">
+                    <td>InformePracticante.pdf</td>
+                    <td>2025-08-29</td>
+                    <td>Gestión</td>
+                    <td class="estado-aprobado">Aprobado</td>
+                    <td>
+                        <button class="btn-aprobar" onclick="event.stopPropagation(); mostrarModal('modalSinContenido')">
+                            Ver observaciones
+                        </button>
+                    </td>
+                </tr>
+
+                <tr onclick="verDocumento('MEMORANDUM.pdf')">
+                    <td>InformeSistemas.pdf</td>
+                    <td>2025-08-29</td>
+                    <td>Gestión</td>
+                    <td class="estado-revision">En Revisión</td>
+                    <td>
+                        <button class="btn-aprobar" onclick="event.stopPropagation(); mostrarModal('modalSinContenido')">
+                            Ver observaciones
+                        </button>
+                    </td>
+                </tr>
+
+                <tr onclick="verDocumento('MEMORANDUM.pdf')">
+                    <td>InformePracticante.pdf</td>
+                    <td>2025-08-27</td>
+                    <td>Gestión</td>
+                    <td class="estado-rechazado">Rechazado</td>
+                    <td>
+                        <button class="btn-rechazar" onclick="event.stopPropagation(); mostrarModal('modalRechazo')">
+                            Ver observaciones
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+        <!-- Modales -->
+        <div id="modalRechazo" class="modal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <h5 class="modal-title">Observaciones del informe</h5>
+                    <p>Corregir la fecha.</p>
+                    <button class="btn btn-danger" onclick="cerrarModal('modalRechazo')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modalSinContenido" class="modal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <h5 class="modal-title">Observaciones del informe</h5>
+                    <p>No hay Observaciones...</p>
+                    <button class="btn btn-danger" onclick="cerrarModal('modalSinContenido')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="modalDocumento" class="modal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <h5 class="modal-title">Visualización del documento</h5>
+                    <div id="visorDocumento"></div>
+                    <button class="btn btn-danger" onclick="cerrarModal('modalDocumento')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="/js/practicante.js"></script>
+</body>
+</html>

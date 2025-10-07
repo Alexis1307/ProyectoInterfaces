@@ -1,0 +1,321 @@
+/* Fuentes y colores base */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f6fa;
+    margin: 0;
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1f3c88; /* azul corporativo */
+    padding: 10px 20px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap; 
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* espacio entre enlaces y notificaciones */
+    flex-wrap: wrap; /* para que los elementos internos no se monten */
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+.navbar button {
+    background-color: #f44336; /* rojo suave */
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    flex-shrink: 0; /* evita que el botón se reduzca */
+}
+
+.navbar button:hover {
+    background-color: #d32f2f;
+}
+
+/* Notificaciones */
+.notificaciones {
+    position: relative;
+}
+
+.notificaciones button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge {
+    background-color: #ffcc00;
+    color: #333;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+}
+
+.notificaciones-lista {
+    display: none;
+    position: absolute;
+    top: 2.5rem;
+    right: 0;
+    width: 280px;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    border-radius: 6px;
+    background-color: #fff;
+}
+.notificaciones-lista.active {
+    display: block;
+}
+.notificacion {
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+.notificacion-titulo {
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+.notificacion-contenido {
+    font-size: 0.85rem;
+}
+
+/* Colores de notificaciones suaves */
+.notificacion.bg-success {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+.notificacion.bg-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+.notificacion.bg-primary {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+}
+
+/* Contenedor principal */
+section#inicio {
+    max-width: 750px;
+    margin: 60px auto;
+    padding: 35px 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+section#inicio h1,
+section#inicio h2 {
+    text-align: center;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+/* Titulos */
+section#inicio h1 {
+    margin-bottom: 5px;
+}
+section#inicio h2 {
+    margin-bottom: 20px;
+    font-weight: 400;
+    color: #555;
+}
+
+/* Tabla */
+.contenedor-tabla {
+    max-width: 750px;           
+    margin: 0 auto;             
+    background-color: #fff;    
+    border-radius: 10px;        
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08); 
+    padding: 25px;
+    overflow-x: auto;           
+}
+
+/* Tabla dentro del contenedor */
+.contenedor-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.contenedor-tabla th {
+    background-color: #1976d2;
+    color: #fff;
+    font-weight: 500;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.contenedor-tabla td {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+}
+
+.contenedor-tabla tr:hover {
+    background-color: #e0f2fe;
+    cursor: pointer;
+}
+
+/* Estados */
+.estado-aprobado {
+    background-color: #d1fae5;
+    color: #065f46;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 5px;
+    padding: 4px 6px;
+}
+.estado-revision {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 5px;
+    padding: 4px 6px;
+}
+.estado-rechazado {
+    background-color: #fee2e2;
+    color: #991b1b;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 5px;
+    padding: 4px 6px;
+}
+
+/* Botones */
+button.btn-aprobar {
+    background-color: gray;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button.btn-aprobar:hover {
+    background-color: lightgray;
+}
+
+button.btn-rechazar {
+    background-color: gray;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button.btn-rechazar:hover {
+    background-color: lightgray;
+}
+
+/* Estados */
+.estado-aprobado {
+    background-color: #d1fae5;
+    color: #065f46;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 5px;
+    padding: 4px 6px;
+}
+.estado-revision {
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 5px;
+    padding: 4px 6px;
+}
+.estado-rechazado {
+    background-color: #fee2e2;
+    color: #991b1b;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 5px;
+    padding: 4px 6px;
+}
+
+/* Botones */
+button.btn {
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    border: none;
+    transition: background 0.3s;
+}
+button.btn-outline-secondary {
+    background-color: #f5f5f5;
+    color: #333;
+}
+button.btn-outline-secondary:hover {
+    background-color: #e0e0e0;
+}
+button.btn-danger {
+    background-color: #ef5350;
+    color: white;
+}
+button.btn-danger:hover {
+    background-color: #e53935;
+}
+button.btn-outline-primary {
+    background-color: #e1e4f0;
+    color: #1e3a8a;
+    border: 1px solid #cfd5e0;
+}
+button.btn-outline-primary:hover {
+    background-color: #dbeafe;
+}
+
+/* Modales */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.modal-dialog {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 800px;
+    width: 90%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.modal-content h5 {
+    margin-bottom: 10px;
+}
+#visorDocumento {
+    height: 70vh;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+}

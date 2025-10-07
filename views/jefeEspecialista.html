@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Especialista de Remuneraciones – Gestión de Informes</title>
+  <link rel="stylesheet" href="/css/jefeEspecialista.css">
+</head>
+<body>
+
+    <nav class="navbar">
+      <div class="navbar-left">
+        <a href="#inicio">Inicio</a>
+        <div class="notificaciones">
+          <button id="btnNotificaciones">
+            Notificaciones
+            <span class="badge" id="badgeNotificaciones">2</span>
+          </button>
+          <div class="notificaciones-lista" id="listaNotificaciones">
+            <div class="notificacion">
+              <div class="notificacion-titulo">Nuevo informe recibido</div>
+              <div class="notificacion-contenido">
+                Informe enviado del Área de Recursos Humanos.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button onclick="cerrarSesion()">Cerrar sesión</button>
+    </nav>
+
+    
+
+  <div class="contenedor">
+    <h2>Panel de Especialista de Remuneraciones</h2>
+    <!-- Filtro -->
+    <div class="filtro">
+      <form onsubmit="event.preventDefault();">
+        <label>Mes:</label>
+        <select>
+            <option>Enero</option>
+            <option>Febrero</option>
+            <option>Marzo</option>
+            <option>Abril</option>
+            <option>Mayo</option>
+            <option>Junio</option>
+            <option>Julio</option>
+            <option>Agosto</option>
+            <option>Septiembre</option>
+            <option>Octubre</option>
+            <option>Noviembre</option>
+            <option>Diciembre</option>
+        </select>
+        <label>Año:</label>
+        <select>
+          <option>2025</option>
+          <option>2024</option>
+          <option>2023</option>
+        </select>
+        <button type="submit" class="btn btn-aprobar">Filtrar</button>
+      </form>
+    </div>
+
+    <!-- Botones principales -->
+    <div class="controles">
+      <button type="button" class="btn btn-ver" onclick="verInformes()">👁 Ver informes</button>
+      <button type="button" class="btn btn-aprobar" onclick="confirmarRemision()">✔ Aprobar y remitir</button>
+    </div>
+
+    <!-- Tabla -->
+    <section id="tabla_revision">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input type="checkbox" id="selectAll" onchange="toggleAll(this)">
+          </th>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr onclick="abrirModalFila('/docs/InformeFirmado.pdf')">
+          <td><input type="checkbox" class="informe-check" data-id="INF-001" value="INF-001" onclick="event.stopPropagation();"></td>
+          <td>INF-001</td>
+          <td>informePracticanteSistemas.pdf</td>
+          <td>2025-08-21</td>
+          <td>
+            <button class="btn btn-rechazar" data-id="INF-001" 
+            onclick="event.stopPropagation(); abrirModalRechazo('INF-001')">Rechazar</button>
+          </td>
+        </tr>
+        <tr onclick="abrirModalFila('/docs/InformeFirmado.pdf')">
+          <td><input type="checkbox" class="informe-check" value="INF-002" data-id="INF-002" onclick="event.stopPropagation();"></td>
+          <td>INF-002</td>
+          <td>informeMarketing.pdf</td>
+          <td>2025-07-15</td>
+          <td>
+            <button class="btn btn-rechazar" data-id="INF-002" 
+        onclick="event.stopPropagation(); abrirModalRechazo('INF-002')">Rechazar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </section>
+
+    <div id="mensaje"></div>
+  </div>
+
+  <div id="overlay"></div>
+
+  <!-- Modal Vista Previa general -->
+  <div id="modalVer" class="modal">
+    <div class="modal-contenido modal-documento">
+      <h3>Vista previa de informes seleccionados</h3>
+      <iframe id="docFrame" src="" width="100%" height="400px"></iframe><br><br>
+      <button class="btn btn-aprobar" onclick="cerrarModal('modalVer')">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="modalFila" class="modal">
+    <div class="modal-contenido modal-documento">
+      <h3>Vista previa de informe individual</h3>
+      <iframe id="docFila" src="" width="100%" height="400px"></iframe><br><br>
+      <button class="btn btn-aprobar" onclick="cerrarModal('modalFila')">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="modalRechazo" class="modal">
+    <div class="modal-contenido modal-observacion">
+      <h3>Rechazar documento</h3>
+      <form onsubmit="event.preventDefault(); enviarRechazo();">
+        <input type="hidden" id="rechazoId" name="idInforme">
+        <textarea name="observaciones" placeholder="Escribe observaciones…"></textarea><br><br>
+        <button type="submit" class="btn btn-rechazar">Enviar Observaciones</button>
+        <button type="button" class="btn btn-aprobar" onclick="cerrarModal('modalRechazo')">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalConfirmacion" class="modal">
+    <div class="modal-contenido modal-observacion">
+      <h3>¿Confirmar remisión de informes?</h3>
+      <p>Esta acción enviará los informes seleccionados a Contabilidad.</p>
+      <button class="btn btn-aprobar" onclick="remitirInformes()">✔ Confirmar</button>
+      <button class="btn btn-rechazar" onclick="cerrarModal('modalConfirmacion')">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="/js/jefeEspecialista.js"></script>
+</body>
+</html>

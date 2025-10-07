@@ -1,0 +1,351 @@
+/* ===== Base ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f6fa;
+  margin: 0;
+  color: #333;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1f3c88;
+  padding: 12px 25px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 0;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+.navbar button {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.navbar button:hover {
+  background-color: #d32f2f;
+}
+
+/* Botón adicional principal */
+.btn-principal {
+  background-color: #1976d2;
+}
+
+.btn-principal:hover {
+  background-color: #1565c0;
+}
+
+/* ===== Notificaciones ===== */
+.notificaciones {
+  position: relative;
+}
+
+.notificaciones button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: red;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.badge {
+  background-color: #ffcc00;
+  color: #333;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  position: absolute;
+  top: -5px;
+  right: -5px;
+}
+
+.notificaciones-lista {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 280px;
+  max-width: calc(100vw - 10px);
+  box-sizing: border-box;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  border-radius: 6px;
+  background-color: #fff;
+  padding: 8px 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.notificaciones-lista.active {
+  display: block;
+}
+
+.notificacion {
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: 5px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  background-color: #f9f9f9;
+  transition: background 0.2s;
+}
+
+.notificacion:hover {
+  background-color: #e3eaf6;
+}
+
+.notificacion-titulo {
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+.notificacion-contenido {
+  font-size: 0.85rem;
+}
+
+/* ===== Contenedor principal ===== */
+.contenedor {
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.contenedor h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #444;
+}
+
+/* ===== Filtros ===== */
+.filtro {
+  margin-bottom: 20px;
+}
+
+.filtro form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.filtro label {
+  font-weight: 500;
+}
+
+.filtro select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* ===== Botones de controles ===== */
+.controles {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* Verde (aprobar / confirmar) */
+.btn-aprobar {
+  background-color: #22c55e;
+  color: #fff;
+}
+
+.btn-aprobar:hover {
+  background-color: #16a34a;
+}
+
+/* Rojo (rechazar / cancelar) */
+.btn-rechazar {
+  background-color: #ef4444;
+  color: #fff;
+}
+
+.btn-rechazar:hover {
+  background-color: #dc2626;
+}
+
+/* Azul (ver informes) */
+.btn-ver {
+  background-color: #1976d2;
+  color: #fff;
+}
+
+.btn-ver:hover {
+  background-color: #1565c0;
+}
+
+/* ===== Tabla ===== */
+#tabla_revision table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+#tabla_revision th {
+  background-color: #1976d2;
+  color: #fff;
+  font-weight: 500;
+}
+
+#tabla_revision th,
+#tabla_revision td {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+#tabla_revision tr:hover {
+  background-color: #e0f2fe;
+  cursor: pointer;
+}
+
+/* ===== Modales ===== */
+.modal {
+  display: none;              /* oculto por defecto */
+  position: fixed;
+  inset: 0;                   /* top:0; right:0; bottom:0; left:0; */
+  background-color: rgba(0,0,0,0.5);
+  z-index: 2000;
+  padding: 20px;
+  /* NOTA: el modal se mostrará como flex cuando lo active tu JS */
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenido general del modal */
+.modal-contenido {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.22);
+  padding: 22px;
+  width: 100%;
+  max-width: 900px;    /* mayor ancho por defecto para documento */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: aparecer 0.18s ease;
+}
+
+/* animación */
+@keyframes aparecer {
+  from { transform: translateY(-6px) scale(0.995); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Modal de documento: ocupa más espacio vertical */
+.modal-documento {
+  max-width: 92%;
+  width: 900px;
+  max-height: 90vh;
+  padding: 12px 18px;
+}
+
+.modal-documento iframe,
+.modal-documento #docFrame,
+.modal-documento #docFila {
+  width: 100%;
+  height: 72vh;        /* adecuado para revisar PDFs */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+/* Modal de observación (más compacto) */
+.modal-observacion {
+  max-width: 560px;
+  width: 100%;
+  padding: 14px 18px;
+}
+
+.modal-observacion textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  font-size: 14px;
+  border-radius: 6px;
+  border: 1px solid #cfcfcf;
+  resize: vertical;
+}
+
+/* botón cerrar dentro de modal — detecta botones que llaman a cerrarModal */
+.modal button[onclick*="cerrarModal"],
+.modal button[onclick*="cerrarModal"] i {
+  background-color: #ef4444 !important;  /* rojo */
+  color: #fff !important;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Si tienes botones con clase específica para cerrar, fuerza estilo */
+.btn-cerrar-modal,
+.modal .btn-cerrar {
+  background-color: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+/* Overlay (si usas overlay aparte) */
+#overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1500;
+}
+
+#mensaje {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background-color: #f8d7da; /* fondo rojo suave */
+  color: #721c24; /* texto rojo fuerte */
+  border: 1px solid #f5c6cb;
+  font-size: 14px;
+  display: none; /* oculto hasta que se muestre */
+}
